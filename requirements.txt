@@ -1,0 +1,15 @@
+tensorflow-cpu
+mlflow
+dvc
+flask
+flask-cors
+pyYAML
+boto3
+python-box
+ensure
+joblib
+numpy
+matplotlib
+pandas
+scikit-learn
+gdown

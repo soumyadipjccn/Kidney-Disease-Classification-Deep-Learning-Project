@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NephroAI - Deep Learning Kidney Classifier</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-beams"></div>
+    
+    <div class="app-container">
+        <!-- Main Header -->
+        <header class="app-header">
+            <div class="logo-wrapper">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-lungs-virus"></i>
+                </div>
+                <div class="brand">
+                    <h1>NephroAI</h1>
+                    <p>Deep Learning Kidney CT Scan Classifier</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-train" class="btn btn-secondary">
+                    <i class="fa-solid fa-gears"></i>
+                    <span>Train Pipeline</span>
+                </button>
+                <div class="status-badge status-ready" id="status-indicator">
+                    <span class="pulse"></span>
+                    <span id="status-text">System Active</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Upload and Control -->
+            <section class="card upload-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-cloud-arrow-up"></i> Upload Kidney Scan</h2>
+                    <p>Supported formats: JPG, JPEG, PNG. Please ensure the scan is clear.</p>
+                </div>
+                
+                <div class="upload-zone" id="drop-zone">
+                    <input type="file" id="file-input" accept="image/*" class="file-input">
+                    <div class="upload-prompt" id="upload-prompt">
+                        <i class="fa-regular fa-image upload-icon"></i>
+                        <p class="main-prompt">Drag & drop your kidney CT scan here</p>
+                        <p class="sub-prompt">or <span class="browse-link">browse files</span></p>
+                    </div>
+                    <div class="preview-container hidden" id="preview-container">
+                        <img id="image-preview" src="#" alt="CT Scan Preview">
+                        <button class="remove-btn" id="btn-remove" title="Remove image">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button id="btn-predict" class="btn btn-primary btn-block" disabled>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Analyze Kidney Scan</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Diagnostics and Results -->
+            <section class="card results-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-chart-simple"></i> Diagnostic Report</h2>
+                    <p>Neural network output will be generated below once scan analysis is completed.</p>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-results" id="empty-results">
+                    <div class="empty-icon-wrapper">
+                        <i class="fa-solid fa-file-waveform"></i>
+                    </div>
+                    <h3>Waiting for Analysis</h3>
+                    <p>Upload a kidney CT scan and click "Analyze Kidney Scan" to get a real-time prediction from the CNN classifier model.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div class="loading-state hidden" id="loading-state">
+                    <div class="scanner-effect"></div>
+                    <div class="spinner"></div>
+                    <h3>Analyzing Scan Structures</h3>
+                    <p id="loading-text">Extracting image features using VGG16 backbone...</p>
+                </div>
+
+                <!-- Results State -->
+                <div class="results-state hidden" id="results-state">
+                    <div class="result-header">
+                        <span class="prediction-label">Prediction Result</span>
+                        <div id="prediction-badge" class="badge">NORMAL</div>
+                    </div>
+
+                    <div class="metric-group">
+                        <div class="metric-header">
+                            <span class="metric-label">Confidence Score</span>
+                            <span class="metric-value" id="confidence-percentage">98.4%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="confidence-fill"></div>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="findings-box">
+                        <h4><i class="fa-solid fa-square-poll-vertical"></i> Clinical Observations</h4>
+                        <p id="findings-desc" class="findings-desc">No abnormalities detected. The kidney contour is regular, and the tissue density matches expected normal physiological profiles.</p>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p><strong>Medical Disclaimer:</strong> This diagnostic tool is an AI demonstration for educational and informational purposes only. Predictions do not constitute professional medical advice, diagnosis, or treatment. Always consult with a qualified radiologist or physician regarding CT scans.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast hidden" id="toast">
+        <div class="toast-icon" id="toast-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="toast-content">
+            <h4 id="toast-title">Notification</h4>
+            <p id="toast-message">Message text goes here.</p>
+        </div>
+        <button class="toast-close" id="btn-toast-close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    
+    <!-- Custom Scripts -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

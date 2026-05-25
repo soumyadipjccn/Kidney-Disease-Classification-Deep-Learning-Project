@@ -1,0 +1,9 @@
+venv/
+.git/
+artifacts/data_ingestion/
+artifacts/prepare_base_model/
+logs/
+mlruns/
+*.zip
+*.pyc
+__pycache__/
